@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: findoc-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-findoc}
+      POSTGRES_USER: ${POSTGRES_USER:-findoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-findoc_dev_password}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - findoc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-findoc} -d ${POSTGRES_DB:-findoc}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  findoc_pgdata:
