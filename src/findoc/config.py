@@ -60,6 +60,13 @@ class Settings(BaseSettings):
     postgres_user: str = "findoc"
     postgres_password: str = "findoc_dev_password"
 
+    # FastAPI service
+    api_host: str = "0.0.0.0"
+    api_port: int = Field(default=8000, gt=0, le=65535)
+    rate_limit_requests: int = Field(default=30, gt=0)
+    rate_limit_window_seconds: int = Field(default=60, gt=0)
+    request_timeout_seconds: float = Field(default=60.0, gt=0.0)
+
     @property
     def database_url(self) -> str:
         """Build a URL-safe PostgreSQL connection URI."""

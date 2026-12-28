@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any, TypedDict
@@ -184,13 +185,28 @@ class FinDocAgent:
             self.llm_provider = llm_provider or getattr(llm, "provider_name", "custom")
             self.llm_model = llm_model or getattr(llm, "model_name", "custom")
 
-    def _build_graph(self, ctx: FinDocToolContext) -> Any:
+    def _build_graph(
+        self,
+        ctx: FinDocToolContext,
+        on_event: Callable[[dict[str, Any]], None] | None = None,
+    ) -> Any:
+        def emit(payload: dict[str, Any]) -> None:
+            if on_event is not None:
+                on_event(payload)
+
         tools = build_langchain_tools(ctx)
         tools_by_name = {t.name: t for t in tools}
         tool_names = list(tools_by_name.keys())
         llm_with_tools = self._llm.bind_tools(tools)
 
         def guardrail_intake(state: _AgentState) -> dict[str, Any]:
+            emit(
+                {
+                    "event": "status",
+                    "stage": "guardrail_intake",
+                    "message": "Checking security and corpus guardrails...",
+                }
+            )
             assessment = assess_retrieval_evidence(
                 state["query"],
                 [],
@@ -203,6 +219,13 @@ class FinDocAgent:
             return "refuse" if state["refused"] else "agent"
 
         def agent_node(state: _AgentState) -> dict[str, Any]:
+            emit(
+                {
+                    "event": "status",
+                    "stage": "agent",
+                    "message": "Reasoning and selecting tools...",
+                }
+            )
             allow_tools = state["tool_steps"] < self.max_tool_steps
             runner = llm_with_tools if allow_tools else self._llm
             bound_names = tool_names if allow_tools else []
@@ -258,6 +281,7 @@ class FinDocAgent:
                 name = tc.get("name", "")
                 args = tc.get("args") or {}
                 tool_fn = tools_by_name.get(name)
+                trace_before = len(ctx.tool_trace)
                 if tool_fn is None:
                     result: Any = {"ok": False, "error": f"Unknown tool: {name}"}
                 else:
@@ -265,6 +289,19 @@ class FinDocAgent:
                         result = tool_fn.invoke(args)
                     except Exception as exc:
                         result = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                if len(ctx.tool_trace) > trace_before:
+                    rec = ctx.tool_trace[-1]
+                    emit(
+                        {
+                            "event": "tool",
+                            "step": rec.step,
+                            "tool_name": rec.tool_name,
+                            "args": rec.args,
+                            "ok": rec.ok,
+                            "latency_ms": rec.latency_ms,
+                            "summary": rec.summary,
+                        }
+                    )
                 tool_msgs.append(
                     ToolMessage(
                         content=json.dumps(result, ensure_ascii=False, default=str),
@@ -277,6 +314,13 @@ class FinDocAgent:
             return {"messages": tool_msgs, "tool_steps": steps_used}
 
         def verify_node(state: _AgentState) -> dict[str, Any]:
+            emit(
+                {
+                    "event": "status",
+                    "stage": "verify",
+                    "message": "Verifying citations and financial numbers...",
+                }
+            )
             last = state["messages"][-1]
             candidate = _extract_text_content(last) if isinstance(last, AIMessage) else str(last)
             report = verify_answer(
@@ -295,6 +339,13 @@ class FinDocAgent:
 
             next_retry = state["retries"] + 1
             if next_retry <= self.max_retries:
+                emit(
+                    {
+                        "event": "status",
+                        "stage": "retry",
+                        "message": f"Verification retry {next_retry}/{self.max_retries}...",
+                    }
+                )
                 feedback = (
                     "Verification failed:\n- "
                     + "\n- ".join(report.failure_reasons)
@@ -377,11 +428,16 @@ class FinDocAgent:
         graph.add_edge("refuse", END)
         return graph.compile()
 
-    def run(self, query: str) -> AgentResponse:
+    def run(
+        self,
+        query: str,
+        *,
+        on_event: Callable[[dict[str, Any]], None] | None = None,
+    ) -> AgentResponse:
         """Execute one query end-to-end with bounded tool calls, verification, and tracing."""
         t0 = time.perf_counter()
         ctx = FinDocToolContext(retriever=self.retriever, settings=self.settings)
-        app = self._build_graph(ctx)
+        app = self._build_graph(ctx, on_event=on_event)
 
         init_state: _AgentState = {
             "messages": [SystemMessage(content=SYSTEM_PROMPT), HumanMessage(content=query)],

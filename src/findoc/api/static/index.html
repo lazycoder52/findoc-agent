@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinDoc-Agent — Financial Hybrid-RAG Demo</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171f27;
+      --surface-2: #1f2a35;
+      --border: #2b3947;
+      --text: #e8eef4;
+      --muted: #93a4b5;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.2px; }
+    header .sub { color: var(--muted); font-size: 0.85rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .pill.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.35); }
+    .pill.warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.35); }
+    .pill.bad { color: var(--bad); border-color: rgba(248, 113, 113, 0.35); }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px 60px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .query-row { display: flex; gap: 10px; }
+    textarea {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      resize: vertical;
+      min-height: 54px;
+      font-family: inherit;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    button {
+      background: var(--accent);
+      color: #07131d;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+    .answer-box {
+      white-space: pre-wrap;
+      font-size: 0.97rem;
+      min-height: 70px;
+    }
+    .cite-btn {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 6px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cite-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .trace-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .trace-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      margin-bottom: 4px;
+    }
+    .trace-sum { color: var(--muted); font-size: 0.78rem; word-break: break-word; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 82vh;
+      overflow: auto;
+      padding: 20px;
+    }
+    .modal pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FinDoc-Agent</h1>
+      <div class="sub">Multi-Document Financial Hybrid-RAG (BM25 + pgvector RRF) &amp; AST-Sandboxed Agent</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span id="healthPill" class="pill">Checking DB…</span>
+      <span id="corpusPill" class="pill">Loading corpus…</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="query-row">
+        <textarea id="queryInput" placeholder="Ask about FY25 filings (Infosys, Wipro, HCLTech, Reliance, HDFC Bank, ICICI Bank)…"></textarea>
+        <button id="askBtn" onclick="runQuery()">Ask</button>
+      </div>
+      <div class="examples">
+        <button class="chip" onclick="usePrompt('What was ICICI Bank\'s FY2025 core operating profit and net interest income?')">ICICI P&amp;L lookup</button>
+        <button class="chip" onclick="usePrompt('Calculate ICICI Bank\'s exact YoY percentage growth in net interest income from FY2024 to FY2025 using python_calc.')">ICICI NII YoY calc</button>
+        <button class="chip" onclick="usePrompt('Compare FY25 GNPA and Net NPA between HDFC Bank and ICICI Bank.')">HDFC vs ICICI</button>
+        <button class="chip" onclick="usePrompt('What was Tesla\'s total revenue in FY25?')">Out-of-corpus refusal</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title">Verified Answer (SSE Stream)</div>
+        <div id="statusBar" class="status-bar">Ready.</div>
+        <div id="answerBox" class="answer-box">Submit a question to stream the tool trace and verified response.</div>
+        <div id="badges" class="badges"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Tool Execution Trace</div>
+        <div id="traceBox"><span style="color:var(--muted);font-size:0.85rem;">No tool calls yet.</span></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="modalBg" class="modal-bg" onclick="if (event.target === this) closeModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="modalTitle" style="font-family:var(--mono);font-size:0.95rem;">Source Page</strong>
+        <button class="chip" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    async function loadMeta() {
+      try {
+        const [hRes, dRes] = await Promise.all([fetch('/health'), fetch('/documents')]);
+        const h = await hRes.json();
+        const hp = document.getElementById('healthPill');
+        hp.textContent = h.status === 'ok' ? `pgvector ${h.pgvector_version} • OK` : 'DB degraded';
+        hp.className = 'pill ' + (h.status === 'ok' ? 'ok' : 'bad');
+
+        const d = await dRes.json();
+        document.getElementById('corpusPill').textContent =
+          `${d.documents_total} PDFs • ${d.total_pages} pp • ${d.total_page_tables} tables`;
+      } catch (e) {
+        document.getElementById('healthPill').textContent = 'Offline';
+      }
+    }
+
+    function usePrompt(text) {
+      document.getElementById('queryInput').value = text;
+      runQuery();
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderAnswerWithCitations(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/\[([A-Za-z0-9_-]+),\s*p\.\s*(\d+)\]/g, (_, docId, pageNum) => {
+        return `<button class="cite-btn" onclick="openSource('${docId}', ${pageNum})">[${docId}, p.${pageNum}]</button>`;
+      });
+    }
+
+    async function openSource(docId, pageNum) {
+      document.getElementById('modalTitle').textContent = `${docId} — page ${pageNum}`;
+      document.getElementById('modalBody').innerHTML = '<div style="color:var(--muted);">Loading…</div>';
+      document.getElementById('modalBg').style.display = 'flex';
+      const res = await fetch(`/documents/${encodeURIComponent(docId)}/pages/${pageNum}`);
+      if (!res.ok) {
+        document.getElementById('modalBody').textContent = 'Source page not found.';
+        return;
+      }
+      const data = await res.json();
+      let html = '';
+      if (data.tables && data.tables.length) {
+        for (const t of data.tables) {
+          html += `<div style="margin-bottom:12px;">
+            <div style="font-size:0.78rem;color:var(--accent);margin-bottom:4px;">
+              TABLE #${t.table_index} • ${escapeHtml(t.statement_type)} • unit=${escapeHtml(t.unit)} • period=${escapeHtml(t.period)}
+            </div>
+            <pre>${escapeHtml(t.table_markdown)}</pre>
+          </div>`;
+        }
+      }
+      if (data.chunks && data.chunks.length) {
+        for (const c of data.chunks.filter(x => x.chunk_type === 'text').slice(0, 3)) {
+          html += `<div style="margin-bottom:12px;">
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">TEXT • ${escapeHtml(c.section || '')}</div>
+            <pre style="white-space:pre-wrap;">${escapeHtml(c.content)}</pre>
+          </div>`;
+        }
+      }
+      document.getElementById('modalBody').innerHTML = html || 'No content.';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').style.display = 'none';
+    }
+
+    function addTraceCard(ev) {
+      const box = document.getElementById('traceBox');
+      if (box.dataset.empty !== 'false') {
+        box.innerHTML = '';
+        box.dataset.empty = 'false';
+      }
+      const el = document.createElement('div');
+      el.className = 'trace-item';
+      const color = ev.ok ? 'var(--ok)' : 'var(--bad)';
+      el.innerHTML = `<div class="trace-head">
+          <span style="color:${color};">#${ev.step} ${escapeHtml(ev.tool_name)}</span>
+          <span style="color:var(--muted);">${Number(ev.latency_ms).toFixed(1)} ms</span>
+        </div>
+        <div class="trace-sum">${escapeHtml(ev.summary || '')}</div>`;
+      box.appendChild(el);
+    }
+
+    async function runQuery() {
+      const query = document.getElementById('queryInput').value.trim();
+      if (!query) return;
+      const btn = document.getElementById('askBtn');
+      const statusBar = document.getElementById('statusBar');
+      const answerBox = document.getElementById('answerBox');
+      const badges = document.getElementById('badges');
+      const traceBox = document.getElementById('traceBox');
+
+      btn.disabled = true;
+      statusBar.textContent = 'Connecting to /query/stream…';
+      answerBox.textContent = '';
+      badges.innerHTML = '';
+      traceBox.innerHTML = '';
+      traceBox.dataset.empty = 'true';
+
+      let rawAnswer = '';
+      try {
+        const res = await fetch('/query/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          statusBar.textContent = `HTTP ${res.status}: ${err.detail || 'Request failed'}`;
+          return;
+        }
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\n\n');
+          buffer = frames.pop();
+          for (const frame of frames) {
+            const evLine = frame.split('\n').find(l => l.startsWith('event:'));
+            const dataLine = frame.split('\n').find(l => l.startsWith('data:'));
+            if (!evLine || !dataLine) continue;
+            const ev = evLine.slice(6).trim();
+            const data = JSON.parse(dataLine.slice(5).trim());
+            if (ev === 'status') {
+              statusBar.textContent = data.message || data.stage;
+            } else if (ev === 'tool') {
+              addTraceCard(data);
+            } else if (ev === 'token') {
+              rawAnswer += data.text || '';
+              answerBox.innerHTML = renderAnswerWithCitations(rawAnswer);
+            } else if (ev === 'done') {
+              statusBar.textContent = data.refused ? 'Refused by guardrail.' : 'Verified and complete.';
+              answerBox.innerHTML = renderAnswerWithCitations(data.answer);
+              const v = data.verification;
+              badges.innerHTML = `
+                <span class="pill ${v.passed ? 'ok' : 'bad'}">${v.passed ? 'VERIFIED' : 'FAILED'}</span>
+                <span class="pill">Citations ${(v.citation_grounded_ratio * 100).toFixed(0)}%</span>
+                <span class="pill">Numbers ${(v.numeric_grounded_ratio * 100).toFixed(0)}%</span>
+                <span class="pill">${Number(data.latency_ms).toFixed(0)} ms</span>
+                <span class="pill">${(data.token_usage?.total_tokens || 0)} tokens</span>
+              `;
+            } else if (ev === 'error') {
+              statusBar.textContent = `Error: ${data.detail}`;
+            }
+          }
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    loadMeta();
+  </script>
+</body>
+</html>
