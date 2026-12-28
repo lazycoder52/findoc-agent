@@ -19,6 +19,11 @@ dependencies = [
     "httpx>=0.27",
     "numpy>=1.26",
     "rank-bm25>=0.2.2",
+    "langgraph>=0.3",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.3",
+    "langchain-google-genai>=2.1",
+    "fastmcp>=2.0",
 ]
 
 [dependency-groups]
