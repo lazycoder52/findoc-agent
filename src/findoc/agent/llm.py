@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -137,25 +138,73 @@ class ScriptedReplayChatModel:
         responses: Sequence[AIMessage] | None = None,
         *,
         by_prompt_hash: dict[str, AIMessage] | None = None,
+        strict_hash: bool = False,
         provider_name: str = "replay",
         model_name: str = "offline-replay",
     ) -> None:
         self._responses = list(responses or [])
         self._cursor = 0
         self._by_prompt_hash = dict(by_prompt_hash or {})
+        self.strict_hash = strict_hash
+        self.prompt_hash_hits = 0
+        self.prompt_hash_misses = 0
         self.provider_name = provider_name
         self.model_name = model_name
         self._bound_tools: list[str] = []
+
+    @classmethod
+    def from_replay_jsonl(
+        cls,
+        path: Path,
+        *,
+        strict_hash: bool = True,
+    ) -> ScriptedReplayChatModel:
+        """Load prompt-hash-keyed AIMessage responses from an `offline_replay.jsonl` file."""
+        by_hash: dict[str, AIMessage] = {}
+        with path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                row = json.loads(stripped)
+                for rec in row.get("llm_records", []):
+                    p_hash = rec.get("prompt_hash")
+                    if not p_hash:
+                        continue
+                    usage = rec.get("token_usage") or {}
+                    tool_calls = [
+                        {
+                            "id": tc.get("id") or "replay_call",
+                            "name": tc["name"],
+                            "args": tc.get("args") or {},
+                        }
+                        for tc in (rec.get("tool_calls") or [])
+                    ]
+                    by_hash[p_hash] = AIMessage(
+                        content=rec.get("content", ""),
+                        tool_calls=tool_calls,
+                        usage_metadata={
+                            "input_tokens": int(usage.get("input_tokens", 0) or 0),
+                            "output_tokens": int(usage.get("output_tokens", 0) or 0),
+                            "total_tokens": int(usage.get("total_tokens", 0) or 0),
+                        },
+                    )
+        return cls(
+            by_prompt_hash=by_hash,
+            strict_hash=strict_hash,
+            provider_name="replay",
+            model_name=f"offline-replay({path.name})",
+        )
 
     def bind_tools(self, tools: Sequence[Any], **_: Any) -> ScriptedReplayChatModel:
         clone = ScriptedReplayChatModel(
             responses=self._responses[self._cursor :],
             by_prompt_hash=self._by_prompt_hash,
+            strict_hash=self.strict_hash,
             provider_name=self.provider_name,
             model_name=self.model_name,
         )
         clone._bound_tools = [getattr(t, "name", str(t)) for t in tools]
-        # Share cursor state if sequential replay is used across bound/unbound invocations
         clone._parent = self
         return clone
 
@@ -163,7 +212,14 @@ class ScriptedReplayChatModel:
         parent = getattr(self, "_parent", self)
         p_hash = compute_prompt_hash(messages, self._bound_tools)
         if p_hash in parent._by_prompt_hash:
+            parent.prompt_hash_hits += 1
             return parent._by_prompt_hash[p_hash]
+        parent.prompt_hash_misses += 1
+        if parent.strict_hash:
+            raise RuntimeError(
+                f"Strict replay cache miss for prompt_hash={p_hash} "
+                f"(hits={parent.prompt_hash_hits}, misses={parent.prompt_hash_misses})."
+            )
         if parent._cursor < len(parent._responses):
             msg = parent._responses[parent._cursor]
             parent._cursor += 1

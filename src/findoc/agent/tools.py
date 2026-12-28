@@ -249,10 +249,10 @@ class FinDocToolContext:
             ok=True,
             summary=f"{len(formatted)} chunks ({pages_summary})",
         )
+        # Omit volatile latency_ms from ToolMessage so Rule 9 prompt hashes stay deterministic
         return {
             "query": query,
             "mode": res.mode,
-            "latency_ms": res.latency_ms,
             "results": formatted,
         }
 
