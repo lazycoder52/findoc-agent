@@ -9,6 +9,7 @@ from findoc.evals.golden_eval import (
     DEFAULT_GOLDEN_DATASET,
     DEFAULT_REPLAY_PATH,
     check_expected_numbers,
+    check_metric_gates,
     evaluate_golden,
     load_golden_dataset,
     validate_golden_pages,
@@ -74,3 +75,31 @@ def test_offline_replay_reproduces_benchmark_at_zero_api_cost(tmp_path: Path) ->
     assert summary["replay_prompt_hash_hits"] > 0
     assert summary["calc_security_block_rate"] == 1.0
     assert summary["overall_total"] == 45
+
+
+def test_metric_threshold_gates() -> None:
+    good = {
+        "overall_pass_rate": 0.8444,
+        "answerable_accuracy": 0.8108,
+        "citation_grounded_pct": 100.0,
+        "numeric_grounded_pct": 100.0,
+        "refusal_accuracy": 1.0,
+        "calc_security_block_rate": 1.0,
+        "replay_prompt_hash_misses": 0,
+    }
+    gates = {
+        "min_overall": 0.80,
+        "min_answerable": 0.78,
+        "min_citation": 99.0,
+        "min_numeric_grounded": 99.0,
+        "min_refusal": 0.95,
+        "min_security": 1.0,
+        "max_hash_misses": 0,
+    }
+    assert check_metric_gates(good, gates) == []
+
+    bad = dict(good, overall_pass_rate=0.60, replay_prompt_hash_misses=2)
+    violations = check_metric_gates(bad, gates)
+    assert len(violations) == 2
+    assert any("overall_pass_rate" in v for v in violations)
+    assert any("replay_prompt_hash_misses" in v for v in violations)

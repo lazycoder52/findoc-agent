@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-eval-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: findoc
+          POSTGRES_USER: findoc
+          POSTGRES_PASSWORD: findoc_dev_password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U findoc -d findoc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5433
+      POSTGRES_DB: findoc
+      POSTGRES_USER: findoc
+      POSTGRES_PASSWORD: findoc_dev_password
+      EMBEDDING_PROVIDER: local
+      EMBEDDING_MODEL: BAAI/bge-small-en-v1.5
+      EMBEDDING_DIM: 384
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-v1-${{ runner.os }}
+
+      - name: Install dependencies (frozen)
+        run: uv sync --frozen
+
+      - name: Lint (ruff)
+        run: uv run ruff check src tests
+
+      - name: Initialize pgvector schema & import real corpus snapshot
+        run: |
+          uv run python -m findoc.db --init
+          uv run python -m findoc.ingest.snapshot --import data/evals/corpus_snapshot.json.gz
+
+      - name: Run full pytest suite (DB, retrieval, 42-payload security, agent, FastMCP, FastAPI)
+        run: uv run pytest -v
+
+      - name: Run zero-cost prompt-hash offline replay with live retrieval & metric gates
+        run: |
+          uv run python -m findoc.evals.golden_eval \
+            --replay data/evals/offline_replay.jsonl \
+            --gate-min-overall 0.80 \
+            --gate-min-answerable 0.78 \
+            --gate-min-citation 99.0 \
+            --gate-min-numeric-grounded 99.0 \
+            --gate-min-refusal 0.95 \
+            --gate-min-security 1.0 \
+            --gate-max-hash-misses 0

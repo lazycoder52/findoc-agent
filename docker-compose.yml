@@ -16,5 +16,38 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build: .
+    container_name: findoc-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-findoc}
+      POSTGRES_USER: ${POSTGRES_USER:-findoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-findoc_dev_password}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - findoc_hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
 volumes:
   findoc_pgdata:
+  findoc_hf_cache:

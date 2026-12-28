@@ -567,6 +567,41 @@ def format_report_markdown(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def check_metric_gates(
+    summary: dict[str, Any],
+    gates: dict[str, float | int | None],
+) -> list[str]:
+    """Validate evaluation metrics against CI threshold gates.
+
+    Returns an empty list when all configured gates pass.
+    """
+    violations: list[str] = []
+    min_checks = (
+        ("min_overall", "overall_pass_rate"),
+        ("min_answerable", "answerable_accuracy"),
+        ("min_citation", "citation_grounded_pct"),
+        ("min_numeric_grounded", "numeric_grounded_pct"),
+        ("min_refusal", "refusal_accuracy"),
+        ("min_security", "calc_security_block_rate"),
+    )
+    for gate_key, metric_key in min_checks:
+        threshold = gates.get(gate_key)
+        if threshold is None:
+            continue
+        actual = float(summary.get(metric_key, 0.0))
+        if actual < float(threshold):
+            violations.append(f"{metric_key}={actual} < gate {gate_key}={threshold}")
+
+    max_misses = gates.get("max_hash_misses")
+    if max_misses is not None:
+        actual_misses = summary.get("replay_prompt_hash_misses")
+        if actual_misses is None or int(actual_misses) > int(max_misses):
+            violations.append(
+                f"replay_prompt_hash_misses={actual_misses} > gate max_hash_misses={max_misses}"
+            )
+    return violations
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run 45-query FinDoc-Agent golden evaluation.")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -577,6 +612,13 @@ def main() -> int:
     parser.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
     parser.add_argument("--with-retrieval-ablation", action="store_true")
     parser.add_argument("--with-reranker", action="store_true")
+    parser.add_argument("--gate-min-overall", type=float, default=None)
+    parser.add_argument("--gate-min-answerable", type=float, default=None)
+    parser.add_argument("--gate-min-citation", type=float, default=None)
+    parser.add_argument("--gate-min-numeric-grounded", type=float, default=None)
+    parser.add_argument("--gate-min-refusal", type=float, default=None)
+    parser.add_argument("--gate-min-security", type=float, default=None)
+    parser.add_argument("--gate-max-hash-misses", type=int, default=None)
     args = parser.parse_args()
 
     payload, run_path = evaluate_golden(
@@ -589,6 +631,24 @@ def main() -> int:
     )
     print(f"Run log saved to: {run_path}")
     print(format_report_markdown(payload))
+
+    gates = {
+        "min_overall": args.gate_min_overall,
+        "min_answerable": args.gate_min_answerable,
+        "min_citation": args.gate_min_citation,
+        "min_numeric_grounded": args.gate_min_numeric_grounded,
+        "min_refusal": args.gate_min_refusal,
+        "min_security": args.gate_min_security,
+        "max_hash_misses": args.gate_max_hash_misses,
+    }
+    violations = check_metric_gates(payload["summary"], gates)
+    if violations:
+        print("METRIC GATES FAILED:", file=sys.stderr)
+        for v in violations:
+            print(f"  - {v}", file=sys.stderr)
+        return 1
+    if any(v is not None for v in gates.values()):
+        print("All CI metric gates passed.")
     return 0
 
 
