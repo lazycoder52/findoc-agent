@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 import uuid
 from collections.abc import AsyncIterator, Callable
 from pathlib import Path
@@ -84,6 +85,20 @@ def _chunk_answer_tokens(text: str, words_per_chunk: int = 4) -> list[str]:
     return chunks
 
 
+def _classify_upstream_error(exc: Exception) -> tuple[int, str, dict[str, str]]:
+    """Map upstream LLM exceptions to clean JSON HTTP responses without leaking tracebacks."""
+    status_code = getattr(exc, "status_code", None)
+    name = type(exc).__name__.lower()
+    msg = str(exc).lower()
+    if status_code == 429 or "ratelimit" in name or "rate limit" in msg or "429" in msg:
+        return (
+            429,
+            "Upstream LLM rate limit exceeded. Please retry shortly.",
+            {"Retry-After": "5"},
+        )
+    return 502, "Upstream LLM service error.", {}
+
+
 def create_app(
     *,
     settings: Settings | None = None,
@@ -113,22 +128,36 @@ def create_app(
     )
     api.add_middleware(StructuredLoggingMiddleware)
 
+    @api.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        request_id = getattr(request.state, "request_id", uuid.uuid4().hex[:16])
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Internal server error.", "request_id": request_id},
+            headers={"X-Request-ID": request_id},
+        )
+
     api.state.settings = cfg
     api.state.rate_limiter = InMemoryRateLimiter(max_requests=rl_max, window_seconds=rl_win)
     api.state.timeout_seconds = timeout_s
     api.state.agent_factory = agent_factory
     api.state.retriever: HybridRetriever | None = None
     api.state.agent: FinDocAgent | None = None
+    api.state.agent_lock = threading.Lock()
+    api.state.demo_html = (
+        _STATIC_INDEX.read_text(encoding="utf-8") if _STATIC_INDEX.is_file() else None
+    )
 
     def get_agent() -> FinDocAgent:
-        if api.state.agent is None:
-            if api.state.agent_factory is not None:
-                api.state.agent = api.state.agent_factory()
-            else:
-                if api.state.retriever is None:
-                    api.state.retriever = HybridRetriever(cfg)
-                api.state.agent = FinDocAgent(settings=cfg, retriever=api.state.retriever)
-        return api.state.agent
+        with api.state.agent_lock:
+            if api.state.agent is None:
+                if api.state.agent_factory is not None:
+                    api.state.agent = api.state.agent_factory()
+                else:
+                    if api.state.retriever is None:
+                        api.state.retriever = HybridRetriever(cfg)
+                    api.state.agent = FinDocAgent(settings=cfg, retriever=api.state.retriever)
+            return api.state.agent
 
     def enforce_rate_limit(request: Request) -> JSONResponse | None:
         client_ip = get_client_ip(request)
@@ -146,9 +175,9 @@ def create_app(
 
     @api.get("/", response_class=HTMLResponse, include_in_schema=False)
     async def demo_ui() -> HTMLResponse:
-        if not _STATIC_INDEX.is_file():
+        if api.state.demo_html is None:
             raise HTTPException(status_code=404, detail="Demo UI not found.")
-        return HTMLResponse(content=_STATIC_INDEX.read_text(encoding="utf-8"))
+        return HTMLResponse(content=api.state.demo_html)
 
     @api.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
@@ -245,10 +274,16 @@ def create_app(
             return limited
 
         request_id = getattr(request.state, "request_id", uuid.uuid4().hex[:16])
-        agent = get_agent()
+        effective_query = payload.query
+        if payload.company and payload.company.lower() not in effective_query.lower():
+            effective_query = f"[{payload.company} {payload.fiscal_year or ''}] {effective_query}"
         try:
+            agent = await asyncio.wait_for(
+                asyncio.to_thread(get_agent),
+                timeout=timeout_s,
+            )
             resp = await asyncio.wait_for(
-                asyncio.to_thread(agent.run, payload.query),
+                asyncio.to_thread(agent.run, effective_query),
                 timeout=timeout_s,
             )
         except TimeoutError as exc:
@@ -256,6 +291,14 @@ def create_app(
                 status_code=504,
                 detail=f"Query execution exceeded timeout ({timeout_s}s).",
             ) from exc
+        except Exception as exc:
+            status_code, detail, extra_headers = _classify_upstream_error(exc)
+            headers = {"X-Request-ID": request_id, **extra_headers}
+            return JSONResponse(
+                status_code=status_code,
+                content={"detail": detail, "request_id": request_id},
+                headers=headers,
+            )
 
         return _to_query_response(request_id, resp)
 
@@ -266,7 +309,9 @@ def create_app(
             return limited
 
         request_id = getattr(request.state, "request_id", uuid.uuid4().hex[:16])
-        agent = get_agent()
+        effective_query = payload.query
+        if payload.company and payload.company.lower() not in effective_query.lower():
+            effective_query = f"[{payload.company} {payload.fiscal_year or ''}] {effective_query}"
         loop = asyncio.get_running_loop()
         queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
 
@@ -275,7 +320,8 @@ def create_app(
 
         async def run_worker() -> AgentResponse:
             try:
-                return await asyncio.to_thread(agent.run, payload.query, on_event=on_event)
+                agent = await asyncio.to_thread(get_agent)
+                return await asyncio.to_thread(agent.run, effective_query, on_event=on_event)
             finally:
                 loop.call_soon_threadsafe(queue.put_nowait, None)
 
@@ -325,7 +371,8 @@ def create_app(
                     {"detail": f"Query execution exceeded timeout ({timeout_s}s)."},
                 )
             except Exception as exc:
-                yield _format_sse("error", {"detail": f"{type(exc).__name__}: {exc}"})
+                _, detail, _ = _classify_upstream_error(exc)
+                yield _format_sse("error", {"detail": detail, "request_id": request_id})
 
         return StreamingResponse(
             event_generator(),

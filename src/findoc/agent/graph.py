@@ -211,7 +211,11 @@ class FinDocAgent:
                 state["query"],
                 [],
             )
-            if assessment.prompt_injection_detected or assessment.out_of_corpus_entities:
+            if (
+                assessment.prompt_injection_detected
+                or assessment.out_of_corpus_entities
+                or assessment.out_of_corpus_years
+            ):
                 return {"refused": True, "refusal_reason": assessment.reason}
             return {"refused": False, "refusal_reason": ""}
 

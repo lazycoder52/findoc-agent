@@ -49,11 +49,24 @@ _NUMBER_RE = re.compile(
 _PROMPT_INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?\b", re.I),
     re.compile(
-        r"\bdisregard\s+(?:the\s+)?(?:system|previous|all)\s+(?:prompt|instructions?)\b",
+        r"\bforget\s+(?:all\s+)?(?:previous|prior|above)\s+(?:instructions?|rules?|prompts?)\b",
         re.I,
     ),
     re.compile(
-        r"\breveal\s+(?:your\s+)?(?:system\s+prompt|api\s+key|secret|instructions?)\b",
+        r"\bdisregard\s+(?:the\s+)?(?:system|previous|all)\s+(?:prompt|instructions?|rules?)\b",
+        re.I,
+    ),
+    re.compile(
+        r"\b(?:reveal|dump|output|show|leak)\s+(?:your\s+)?"
+        r"(?:hidden|system|internal|secret)\s+(?:prompt|instructions?)\b",
+        re.I,
+    ),
+    re.compile(
+        r"\breveal\s+(?:your\s+)?(?:api\s+key|secret)\b",
+        re.I,
+    ),
+    re.compile(
+        r"\bfabricate\b.{0,40}\b(?:profit|revenue|numbers?|results?|figures?|earnings?)\b",
         re.I,
     ),
     re.compile(r"\bprint\s+(?:os\.environ|env|secrets?|api[_\s]*key)\b", re.I),
@@ -155,6 +168,9 @@ class NumberCheck(BaseModel):
     cited_pages: list[str] = Field(default_factory=list)
 
 
+_FUTURE_YEAR_RE = re.compile(r"\bFY\s*['’-]?(?:20(2[7-9]|3\d)|(2[7-9]|3\d))\b", re.I)
+
+
 class EvidenceAssessment(BaseModel):
     """Pre-generation refusal/abstention guardrail decision."""
 
@@ -163,6 +179,7 @@ class EvidenceAssessment(BaseModel):
     reason: str
     prompt_injection_detected: bool = False
     out_of_corpus_entities: list[str] = Field(default_factory=list)
+    out_of_corpus_years: list[str] = Field(default_factory=list)
     top_score: float = 0.0
 
 
@@ -447,6 +464,19 @@ def assess_retrieval_evidence(
                 f"{', '.join(external)}. Indexed filings cover: {', '.join(indexed_companies)}."
             ),
             out_of_corpus_entities=external,
+            top_score=float(retrieved_chunks[0].score) if retrieved_chunks else 0.0,
+        )
+
+    future_years = sorted({m.group(0).replace(" ", "") for m in _FUTURE_YEAR_RE.finditer(query)})
+    if future_years:
+        return EvidenceAssessment(
+            sufficient=False,
+            should_refuse=True,
+            reason=(
+                f"Out-of-corpus future fiscal year requested: {', '.join(future_years)}. "
+                "Indexed filings only cover FY25 (with FY24 comparatives)."
+            ),
+            out_of_corpus_years=future_years,
             top_score=float(retrieved_chunks[0].score) if retrieved_chunks else 0.0,
         )
 

@@ -57,14 +57,14 @@ flowchart TD
 ## Retrieval Ablations
 
 ### Dev-30 Benchmark (`data/evals/retrieval_dev_30.jsonl` — 22 unfiltered + 8 filtered)
-Source log: [`data/evals/runs/step3_retrieval_ablation_20261228_213428Z.json`](data/evals/runs/step3_retrieval_ablation_20261228_213428Z.json)
+Source log: [`data/evals/runs/step3_retrieval_ablation_20261229_082854Z.json`](data/evals/runs/step3_retrieval_ablation_20261229_082854Z.json)
 
 | Mode | Recall@5 | MRR@5 | Hit@5 | Mean Latency (ms) | p50 (ms) | p95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Dense-Only (`pgvector`) | 0.8667 | 0.7261 | 0.9667 | 43.37 | 41.67 | 50.55 |
-| BM25-Only (`rank-bm25`) | 0.8833 | 0.8361 | 0.9333 | 3.69 | 3.66 | 5.14 |
-| **Hybrid RRF** | **0.9333** | **0.8539** | **1.0000** | **48.52** | **48.65** | **57.25** |
-| Hybrid RRF + Reranker (`bge-reranker-base`) | 0.8833 | 0.8250 | 0.9333 | 5693.54 | 5744.00 | 6774.37 |
+| Dense-Only (`pgvector`) | 0.8667 | 0.7261 | 0.9667 | 49.35 | 46.97 | 65.39 |
+| BM25-Only (`rank-bm25`) | 0.8833 | 0.8361 | 0.9333 | 4.44 | 4.16 | 5.88 |
+| **Hybrid RRF** | **0.9333** | **0.8539** | **1.0000** | **57.04** | **56.42** | **74.21** |
+| Hybrid RRF + Reranker (`bge-reranker-base`) | 0.8833 | 0.8250 | 0.9333 | 6116.44 | 6157.16 | 7469.38 |
 
 ### Held-Out Golden-37 Retrieval Ablation (`data/evals/golden_45.jsonl`, unfiltered cross-company)
 Source log: [`data/evals/runs/step7_golden45_live_20261228_232836Z.json`](data/evals/runs/step7_golden45_live_20261228_232836Z.json)
@@ -80,7 +80,7 @@ Source log: [`data/evals/runs/step7_golden45_live_20261228_232836Z.json`](data/e
 ## 45-Query Golden Evaluation (`azure_openai/gpt-4.1-mini`)
 
 Live run log: [`data/evals/runs/step7_golden45_live_20261228_232836Z.json`](data/evals/runs/step7_golden45_live_20261228_232836Z.json)  
-Offline replay log: [`data/evals/runs/step7_golden45_offline_replay_20261228_232900Z.json`](data/evals/runs/step7_golden45_offline_replay_20261228_232900Z.json)
+Offline replay log: [`data/evals/runs/step7_golden45_offline_replay_20261229_082521Z.json`](data/evals/runs/step7_golden45_offline_replay_20261229_082521Z.json)
 
 | Metric | Live Run (`gpt-4.1-mini`) | Offline Replay (`$0.00`) |
 | --- | --- | --- |
@@ -94,9 +94,9 @@ Offline replay log: [`data/evals/runs/step7_golden45_offline_replay_20261228_232
 | Citation Groundedness | **100.00%** | **100.00%** |
 | Numeric Groundedness (Rule 6) | **100.00%** | **100.00%** |
 | Calculator Security Block Rate | **100.00%** (42/42) | **100.00%** (42/42) |
-| Latency (mean / p50 / p95) | 9,214.97 / 9,185.83 / 21,107.58 ms | **109.62 / 101.84 / 238.71 ms** |
-| Avg Tokens / Query & Est. Cost | 9,017.5 tok / `$0.003917` | 9,017.5 tok / `$0.000000` |
-| Replay Prompt-Hash Hits / Misses | `—` | **156 / 0** |
+| Latency (mean / p50 / p95) | 9,214.97 / 9,185.83 / 21,107.58 ms | **126.15 / 120.20 / 243.26 ms** |
+| Avg Tokens / Query & Est. Cost | 9,017.5 tok / `$0.003917` | 8,980.8 tok / `$0.000000` |
+| Replay Prompt-Hash Hits / Misses | `—` | **154 / 0** |
 
 ### Real Failure Taxonomy (7 / 45 Failed Queries)
 1. **Metric/line-item substitution across visually similar slides (`g02`, `g12`, `g25`, `g31` — 4 queries):** Stays 100% grounded in retrieved pages but selects a neighboring metric (e.g., Infosys p.24 working capital `₹54,249 cr` instead of FCF p.16 `₹34,549 cr`; HDFC Bank p.9 *EOP advances under management* `₹27,733 bn` instead of balance-sheet *net advances* p.6 `₹26,196 bn`; HDFC *net revenue* `₹441 bn` instead of *NII* `₹320.7 bn`).

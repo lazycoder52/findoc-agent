@@ -4,16 +4,29 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from findoc.agent.tools import ToolCallRecord
 from findoc.agent.verifier import CitationRef
+
+IndexedCompany = Literal[
+    "Infosys",
+    "Wipro",
+    "HCLTech",
+    "Reliance Industries",
+    "HDFC Bank",
+    "ICICI Bank",
+]
 
 
 class QueryRequest(BaseModel):
     """Input payload for `/query` and `/query/stream`."""
 
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
     query: str = Field(min_length=2, max_length=1500)
+    company: IndexedCompany | None = None
+    fiscal_year: Literal["FY25"] | None = None
 
 
 class VerificationSummary(BaseModel):

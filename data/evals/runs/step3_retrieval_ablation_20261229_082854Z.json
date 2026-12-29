@@ -1,0 +1,4719 @@
+{
+  "run_timestamp_utc": "20261229_082854Z",
+  "dataset": "data/evals/retrieval_dev_30.jsonl",
+  "query_count": 30,
+  "top_k": 5,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "BAAI/bge-reranker-base",
+  "corpus": {
+    "documents": 8,
+    "chunks": 1433,
+    "page_tables": 323
+  },
+  "summary": {
+    "dense": {
+      "recall@5": 0.8667,
+      "mrr@5": 0.7261,
+      "hit@5": 0.9667,
+      "mean_latency_ms": 49.35,
+      "p50_latency_ms": 46.97,
+      "p95_latency_ms": 65.39,
+      "queries": 30
+    },
+    "bm25": {
+      "recall@5": 0.8833,
+      "mrr@5": 0.8361,
+      "hit@5": 0.9333,
+      "mean_latency_ms": 4.44,
+      "p50_latency_ms": 4.16,
+      "p95_latency_ms": 5.88,
+      "queries": 30
+    },
+    "hybrid_rrf": {
+      "recall@5": 0.9333,
+      "mrr@5": 0.8539,
+      "hit@5": 1.0,
+      "mean_latency_ms": 57.04,
+      "p50_latency_ms": 56.42,
+      "p95_latency_ms": 74.21,
+      "queries": 30
+    },
+    "hybrid_rrf_rerank": {
+      "recall@5": 0.8833,
+      "mrr@5": 0.825,
+      "hit@5": 0.9333,
+      "mean_latency_ms": 6116.44,
+      "p50_latency_ms": 6157.16,
+      "p95_latency_ms": 7469.38,
+      "queries": 30
+    }
+  },
+  "per_query": {
+    "dense": [
+      {
+        "query_id": "dev_01",
+        "query": "ICICI Bank profit and loss statement net interest income FY2025 vs FY2024",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 58
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 67.87
+      },
+      {
+        "query_id": "dev_02",
+        "query": "ICICI Bank standalone capital adequacy ratio CET1 Basel III March 2025",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 56
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 62
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 47
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 55.04
+      },
+      {
+        "query_id": "dev_03",
+        "query": "ICICI Bank NPA trends gross non performing assets movement FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 54
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 53
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 20
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 54.23
+      },
+      {
+        "query_id": "dev_04",
+        "query": "ICICI Bank unconsolidated segment-wise PBT profit before tax",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 65.39
+      },
+      {
+        "query_id": "dev_05",
+        "query": "ICICI Bank profit after tax of key subsidiaries insurance AMC",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 57
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 52
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 51.05
+      },
+      {
+        "query_id": "dev_06",
+        "query": "HDFC Bank abridged balance sheet deposits advances Mar 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 32
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 44.63
+      },
+      {
+        "query_id": "dev_07",
+        "query": "HDFC Bank Q4 FY25 income statement P&L table",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 32
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 33
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 13
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 44.39
+      },
+      {
+        "query_id": "dev_08",
+        "query": "HDFC Bank resilient asset quality GNPA NNPA trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 53.88
+      },
+      {
+        "query_id": "dev_09",
+        "query": "HDFC Bank yield on assets and cost of funds quarterly trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 46.16
+      },
+      {
+        "query_id": "dev_10",
+        "query": "HDFC Bank capital adequacy liquidity metrics LCR FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 13
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 43.11
+      },
+      {
+        "query_id": "dev_11",
+        "query": "Reliance Industries consolidated balance sheet as at 31st March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 14
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 29
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 21
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 37
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 18
+          }
+        ],
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "hit_at_k": 0.0,
+        "latency_ms": 46.51
+      },
+      {
+        "query_id": "dev_12",
+        "query": "Reliance Industries consolidated statement of profit and loss FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 49
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.2,
+        "hit_at_k": 1.0,
+        "latency_ms": 41.47
+      },
+      {
+        "query_id": "dev_13",
+        "query": "Reliance Industries consolidated statement of cash flows FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 4
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 56.23
+      },
+      {
+        "query_id": "dev_14",
+        "query": "Jio Platforms Limited key financials EBITDA Q4 FY25 FY24 FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 27
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 47.63
+      },
+      {
+        "query_id": "dev_15",
+        "query": "Reliance Retail financial performance gross revenue EBITDA FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 39
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 22
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 45.64
+      },
+      {
+        "query_id": "dev_16",
+        "query": "HCLTech consolidated statement of financial results Ind AS FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 48.53
+      },
+      {
+        "query_id": "dev_17",
+        "query": "HCLTech segment information consolidated financial results Ind AS",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 9
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 48.66
+      },
+      {
+        "query_id": "dev_18",
+        "query": "HCLTech consolidated balance sheet Ind AS March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 45.79
+      },
+      {
+        "query_id": "dev_19",
+        "query": "Wipro reconciliation of free cash flow twelve months ended March 31 2025",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 10
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 43.21
+      },
+      {
+        "query_id": "dev_20",
+        "query": "Wipro IT Services revenues in USD million Q1 Q2 Q3 Q4 FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 45.35
+      },
+      {
+        "query_id": "dev_21",
+        "query": "Wipro customer size distribution TTM greater than 100 million dollars",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 7
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 45.02
+      },
+      {
+        "query_id": "dev_22",
+        "query": "Infosys Capital Allocation Policy return of free cash flow to shareholders",
+        "company": null,
+        "category": "policy_narrative",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 310
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 76
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 42.92
+      },
+      {
+        "query_id": "dev_23",
+        "query": "Infosys dividend recommended declared fiscal 2025 per equity share",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 111
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 201
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 44.69
+      },
+      {
+        "query_id": "dev_24",
+        "query": "Infosys consolidated balance sheet March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 276
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 205
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 215
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 260
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 296
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 47.43
+      },
+      {
+        "query_id": "dev_25",
+        "query": "Infosys consolidated statement of cash flows year ended March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 261
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 205
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 260
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 316
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.3333,
+        "hit_at_k": 1.0,
+        "latency_ms": 44.91
+      },
+      {
+        "query_id": "dev_26",
+        "query": "Infosys function-wise classification revenue 1,62,990 crore consolidated profit and loss",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 31
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 264
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 76
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 243
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 16
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 44.42
+      },
+      {
+        "query_id": "dev_27",
+        "query": "ICICI Bank key ratios yield cost and net interest margin FY2025",
+        "company": "ICICI Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 43
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 49
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 50.0
+      },
+      {
+        "query_id": "dev_28",
+        "query": "HDFC Bank earnings per share profitability standalone Q4 FY25",
+        "company": "HDFC Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 32
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 30
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 55.52
+      },
+      {
+        "query_id": "dev_29",
+        "query": "Reliance Industries O2C operating performance FY25 domestic placement",
+        "company": "Reliance Industries",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 9
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 52.17
+      },
+      {
+        "query_id": "dev_30",
+        "query": "Wipro interim condensed consolidated statement of income FY25",
+        "company": "Wipro",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 8
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 58.73
+      }
+    ],
+    "bm25": [
+      {
+        "query_id": "dev_01",
+        "query": "ICICI Bank profit and loss statement net interest income FY2025 vs FY2024",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.3333,
+        "hit_at_k": 1.0,
+        "latency_ms": 6.88
+      },
+      {
+        "query_id": "dev_02",
+        "query": "ICICI Bank standalone capital adequacy ratio CET1 Basel III March 2025",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 56
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 62
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5.56
+      },
+      {
+        "query_id": "dev_03",
+        "query": "ICICI Bank NPA trends gross non performing assets movement FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 14
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 30
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.86
+      },
+      {
+        "query_id": "dev_04",
+        "query": "ICICI Bank unconsolidated segment-wise PBT profit before tax",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 23
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.15
+      },
+      {
+        "query_id": "dev_05",
+        "query": "ICICI Bank profit after tax of key subsidiaries insurance AMC",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 52
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 26
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 25
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 39
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.08
+      },
+      {
+        "query_id": "dev_06",
+        "query": "HDFC Bank abridged balance sheet deposits advances Mar 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 12
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 49
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 51
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 47
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.21
+      },
+      {
+        "query_id": "dev_07",
+        "query": "HDFC Bank Q4 FY25 income statement P&L table",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 32
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 33
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.56
+      },
+      {
+        "query_id": "dev_08",
+        "query": "HDFC Bank resilient asset quality GNPA NNPA trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 10
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.77
+      },
+      {
+        "query_id": "dev_09",
+        "query": "HDFC Bank yield on assets and cost of funds quarterly trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 43
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 25
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.09
+      },
+      {
+        "query_id": "dev_10",
+        "query": "HDFC Bank capital adequacy liquidity metrics LCR FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.95
+      },
+      {
+        "query_id": "dev_11",
+        "query": "Reliance Industries consolidated balance sheet as at 31st March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 37
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 9
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.99
+      },
+      {
+        "query_id": "dev_12",
+        "query": "Reliance Industries consolidated statement of profit and loss FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 18
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 19
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.72
+      },
+      {
+        "query_id": "dev_13",
+        "query": "Reliance Industries consolidated statement of cash flows FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 204
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.84
+      },
+      {
+        "query_id": "dev_14",
+        "query": "Jio Platforms Limited key financials EBITDA Q4 FY25 FY24 FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 6
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.9
+      },
+      {
+        "query_id": "dev_15",
+        "query": "Reliance Retail financial performance gross revenue EBITDA FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 22
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 39
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.98
+      },
+      {
+        "query_id": "dev_16",
+        "query": "HCLTech consolidated statement of financial results Ind AS FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.81
+      },
+      {
+        "query_id": "dev_17",
+        "query": "HCLTech segment information consolidated financial results Ind AS",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.71
+      },
+      {
+        "query_id": "dev_18",
+        "query": "HCLTech consolidated balance sheet Ind AS March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 7
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 12
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.63
+      },
+      {
+        "query_id": "dev_19",
+        "query": "Wipro reconciliation of free cash flow twelve months ended March 31 2025",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 12
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 228
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 10
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.88
+      },
+      {
+        "query_id": "dev_20",
+        "query": "Wipro IT Services revenues in USD million Q1 Q2 Q3 Q4 FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 13
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 30
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "hit_at_k": 0.0,
+        "latency_ms": 5.88
+      },
+      {
+        "query_id": "dev_21",
+        "query": "Wipro customer size distribution TTM greater than 100 million dollars",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 5
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 306
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.17
+      },
+      {
+        "query_id": "dev_22",
+        "query": "Infosys Capital Allocation Policy return of free cash flow to shareholders",
+        "company": null,
+        "category": "policy_narrative",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 310
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.44
+      },
+      {
+        "query_id": "dev_23",
+        "query": "Infosys dividend recommended declared fiscal 2025 per equity share",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 232
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 16
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5.63
+      },
+      {
+        "query_id": "dev_24",
+        "query": "Infosys consolidated balance sheet March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 276
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 276
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 196
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 195
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.6
+      },
+      {
+        "query_id": "dev_25",
+        "query": "Infosys consolidated statement of cash flows year ended March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 266
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 204
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 322
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 181
+          }
+        ],
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "hit_at_k": 0.0,
+        "latency_ms": 5.31
+      },
+      {
+        "query_id": "dev_26",
+        "query": "Infosys function-wise classification revenue 1,62,990 crore consolidated profit and loss",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 31
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 264
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 182
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 322
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 5.38
+      },
+      {
+        "query_id": "dev_27",
+        "query": "ICICI Bank key ratios yield cost and net interest margin FY2025",
+        "company": "ICICI Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 43
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 32
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.05
+      },
+      {
+        "query_id": "dev_28",
+        "query": "HDFC Bank earnings per share profitability standalone Q4 FY25",
+        "company": "HDFC Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 30
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 33
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 22
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4.38
+      },
+      {
+        "query_id": "dev_29",
+        "query": "Reliance Industries O2C operating performance FY25 domestic placement",
+        "company": "Reliance Industries",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 51
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 62
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 3.86
+      },
+      {
+        "query_id": "dev_30",
+        "query": "Wipro interim condensed consolidated statement of income FY25",
+        "company": "Wipro",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 8
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 2.94
+      }
+    ],
+    "hybrid_rrf": [
+      {
+        "query_id": "dev_01",
+        "query": "ICICI Bank profit and loss statement net interest income FY2025 vs FY2024",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 58
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.3333,
+        "hit_at_k": 1.0,
+        "latency_ms": 74.21
+      },
+      {
+        "query_id": "dev_02",
+        "query": "ICICI Bank standalone capital adequacy ratio CET1 Basel III March 2025",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 56
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 62
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 47
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 77.94
+      },
+      {
+        "query_id": "dev_03",
+        "query": "ICICI Bank NPA trends gross non performing assets movement FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 54
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 62
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 59.48
+      },
+      {
+        "query_id": "dev_04",
+        "query": "ICICI Bank unconsolidated segment-wise PBT profit before tax",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 60.65
+      },
+      {
+        "query_id": "dev_05",
+        "query": "ICICI Bank profit after tax of key subsidiaries insurance AMC",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 52
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 52.8
+      },
+      {
+        "query_id": "dev_06",
+        "query": "HDFC Bank abridged balance sheet deposits advances Mar 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 12
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 9
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 56.15
+      },
+      {
+        "query_id": "dev_07",
+        "query": "HDFC Bank Q4 FY25 income statement P&L table",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 32
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 33
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 54.5
+      },
+      {
+        "query_id": "dev_08",
+        "query": "HDFC Bank resilient asset quality GNPA NNPA trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 51.37
+      },
+      {
+        "query_id": "dev_09",
+        "query": "HDFC Bank yield on assets and cost of funds quarterly trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 17
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 54.32
+      },
+      {
+        "query_id": "dev_10",
+        "query": "HDFC Bank capital adequacy liquidity metrics LCR FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 51.2
+      },
+      {
+        "query_id": "dev_11",
+        "query": "Reliance Industries consolidated balance sheet as at 31st March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 37
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 29
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 18
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 49.43
+      },
+      {
+        "query_id": "dev_12",
+        "query": "Reliance Industries consolidated statement of profit and loss FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 18
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 57.15
+      },
+      {
+        "query_id": "dev_13",
+        "query": "Reliance Industries consolidated statement of cash flows FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 204
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 52.03
+      },
+      {
+        "query_id": "dev_14",
+        "query": "Jio Platforms Limited key financials EBITDA Q4 FY25 FY24 FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 22
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 53.2
+      },
+      {
+        "query_id": "dev_15",
+        "query": "Reliance Retail financial performance gross revenue EBITDA FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 22
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 39
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 51.6
+      },
+      {
+        "query_id": "dev_16",
+        "query": "HCLTech consolidated statement of financial results Ind AS FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 60.58
+      },
+      {
+        "query_id": "dev_17",
+        "query": "HCLTech segment information consolidated financial results Ind AS",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 9
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 38
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 57.09
+      },
+      {
+        "query_id": "dev_18",
+        "query": "HCLTech consolidated balance sheet Ind AS March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 53.69
+      },
+      {
+        "query_id": "dev_19",
+        "query": "Wipro reconciliation of free cash flow twelve months ended March 31 2025",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 10
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 12
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 60.87
+      },
+      {
+        "query_id": "dev_20",
+        "query": "Wipro IT Services revenues in USD million Q1 Q2 Q3 Q4 FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 5
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 56.69
+      },
+      {
+        "query_id": "dev_21",
+        "query": "Wipro customer size distribution TTM greater than 100 million dollars",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 4
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 53.16
+      },
+      {
+        "query_id": "dev_22",
+        "query": "Infosys Capital Allocation Policy return of free cash flow to shareholders",
+        "company": null,
+        "category": "policy_narrative",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 310
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 60.94
+      },
+      {
+        "query_id": "dev_23",
+        "query": "Infosys dividend recommended declared fiscal 2025 per equity share",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 111
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 16
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 60.34
+      },
+      {
+        "query_id": "dev_24",
+        "query": "Infosys consolidated balance sheet March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 276
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 195
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 196
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 228
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 266
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 48.46
+      },
+      {
+        "query_id": "dev_25",
+        "query": "Infosys consolidated statement of cash flows year ended March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 266
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 204
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 261
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.3333,
+        "hit_at_k": 1.0,
+        "latency_ms": 51.72
+      },
+      {
+        "query_id": "dev_26",
+        "query": "Infosys function-wise classification revenue 1,62,990 crore consolidated profit and loss",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 31
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 264
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 76
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 323
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 16
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 57.84
+      },
+      {
+        "query_id": "dev_27",
+        "query": "ICICI Bank key ratios yield cost and net interest margin FY2025",
+        "company": "ICICI Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 43
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 49
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 59.04
+      },
+      {
+        "query_id": "dev_28",
+        "query": "HDFC Bank earnings per share profitability standalone Q4 FY25",
+        "company": "HDFC Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 30
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 13
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 27
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 62.14
+      },
+      {
+        "query_id": "dev_29",
+        "query": "Reliance Industries O2C operating performance FY25 domestic placement",
+        "company": "Reliance Industries",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 51
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.2,
+        "hit_at_k": 1.0,
+        "latency_ms": 58.52
+      },
+      {
+        "query_id": "dev_30",
+        "query": "Wipro interim condensed consolidated statement of income FY25",
+        "company": "Wipro",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 8
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 54.21
+      }
+    ],
+    "hybrid_rrf_rerank": [
+      {
+        "query_id": "dev_01",
+        "query": "ICICI Bank profit and loss statement net interest income FY2025 vs FY2024",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 37
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 5686.53
+      },
+      {
+        "query_id": "dev_02",
+        "query": "ICICI Bank standalone capital adequacy ratio CET1 Basel III March 2025",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 34
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 56
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 62
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 58
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5556.65
+      },
+      {
+        "query_id": "dev_03",
+        "query": "ICICI Bank NPA trends gross non performing assets movement FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 54
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 23
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 4685.17
+      },
+      {
+        "query_id": "dev_04",
+        "query": "ICICI Bank unconsolidated segment-wise PBT profit before tax",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 10
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 44
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5989.12
+      },
+      {
+        "query_id": "dev_05",
+        "query": "ICICI Bank profit after tax of key subsidiaries insurance AMC",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 45
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5956.25
+      },
+      {
+        "query_id": "dev_06",
+        "query": "HDFC Bank abridged balance sheet deposits advances Mar 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 8
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 22
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5478.46
+      },
+      {
+        "query_id": "dev_07",
+        "query": "HDFC Bank Q4 FY25 income statement P&L table",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 33
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 17
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5576.48
+      },
+      {
+        "query_id": "dev_08",
+        "query": "HDFC Bank resilient asset quality GNPA NNPA trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 38
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 39
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6041.52
+      },
+      {
+        "query_id": "dev_09",
+        "query": "HDFC Bank yield on assets and cost of funds quarterly trend",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 15
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 17
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 36
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 6
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6224.86
+      },
+      {
+        "query_id": "dev_10",
+        "query": "HDFC Bank capital adequacy liquidity metrics LCR FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 29
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5755.02
+      },
+      {
+        "query_id": "dev_11",
+        "query": "Reliance Industries consolidated balance sheet as at 31st March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 29
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 37
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 14
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 5890.87
+      },
+      {
+        "query_id": "dev_12",
+        "query": "Reliance Industries consolidated statement of profit and loss FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 8
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 49
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 11
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5932.5
+      },
+      {
+        "query_id": "dev_13",
+        "query": "Reliance Industries consolidated statement of cash flows FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 4
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 11
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 1
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 10
+          },
+          {
+            "doc_id": "ril_fy25_consolidated_fs",
+            "page_num": 50
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.25,
+        "hit_at_k": 1.0,
+        "latency_ms": 6207.01
+      },
+      {
+        "query_id": "dev_14",
+        "query": "Jio Platforms Limited key financials EBITDA Q4 FY25 FY24 FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 20
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 19
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 18
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 7
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 39
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6571.24
+      },
+      {
+        "query_id": "dev_15",
+        "query": "Reliance Retail financial performance gross revenue EBITDA FY25",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 23
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 22
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 41
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 39
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "hit_at_k": 0.0,
+        "latency_ms": 6576.59
+      },
+      {
+        "query_id": "dev_16",
+        "query": "HCLTech consolidated statement of financial results Ind AS FY25",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6181.06
+      },
+      {
+        "query_id": "dev_17",
+        "query": "HCLTech segment information consolidated financial results Ind AS",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 3
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 6
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6339.84
+      },
+      {
+        "query_id": "dev_18",
+        "query": "HCLTech consolidated balance sheet Ind AS March 2025",
+        "company": null,
+        "category": "financial_statement",
+        "relevant_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 4
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 7
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 2
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 5
+          },
+          {
+            "doc_id": "hcltech_fy25_audited_results",
+            "page_num": 8
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6139.38
+      },
+      {
+        "query_id": "dev_19",
+        "query": "Wipro reconciliation of free cash flow twelve months ended March 31 2025",
+        "company": null,
+        "category": "table_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 13
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 12
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6540.96
+      },
+      {
+        "query_id": "dev_20",
+        "query": "Wipro IT Services revenues in USD million Q1 Q2 Q3 Q4 FY25",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 3
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 6
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6271.7
+      },
+      {
+        "query_id": "dev_21",
+        "query": "Wipro customer size distribution TTM greater than 100 million dollars",
+        "company": null,
+        "category": "kpi_metric",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 4
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 7
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6525.88
+      },
+      {
+        "query_id": "dev_22",
+        "query": "Infosys Capital Allocation Policy return of free cash flow to shareholders",
+        "company": null,
+        "category": "policy_narrative",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 310
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 70
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 7082.06
+      },
+      {
+        "query_id": "dev_23",
+        "query": "Infosys dividend recommended declared fiscal 2025 per equity share",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 351
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 36
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 34
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 24
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 310
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 7532.79
+      },
+      {
+        "query_id": "dev_24",
+        "query": "Infosys consolidated balance sheet March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 275
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 276
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 323
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 266
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 213
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 265
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 228
+          }
+        ],
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "hit_at_k": 0.0,
+        "latency_ms": 5874.59
+      },
+      {
+        "query_id": "dev_25",
+        "query": "Infosys consolidated statement of cash flows year ended March 31 2025",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 285
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 284
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 266
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 181
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 322
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 346
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 5849.32
+      },
+      {
+        "query_id": "dev_26",
+        "query": "Infosys function-wise classification revenue 1,62,990 crore consolidated profit and loss",
+        "company": "Infosys",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 31
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 347
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 74
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 322
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 16
+          },
+          {
+            "doc_id": "infosys_fy25_annual_report",
+            "page_num": 264
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 7469.38
+      },
+      {
+        "query_id": "dev_27",
+        "query": "ICICI Bank key ratios yield cost and net interest margin FY2025",
+        "company": "ICICI Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 9
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 43
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 58
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "icici_fy25_investor_pres",
+            "page_num": 7
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6174.94
+      },
+      {
+        "query_id": "dev_28",
+        "query": "HDFC Bank earnings per share profitability standalone Q4 FY25",
+        "company": "HDFC Bank",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 21
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 23
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 27
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 25
+          },
+          {
+            "doc_id": "hdfc_fy25_earnings_pres",
+            "page_num": 3
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 4549.69
+      },
+      {
+        "query_id": "dev_29",
+        "query": "Reliance Industries O2C operating performance FY25 domestic placement",
+        "company": "Reliance Industries",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 49
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 46
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 50
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 51
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 5
+          },
+          {
+            "doc_id": "ril_fy25_analyst_pres",
+            "page_num": 55
+          }
+        ],
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.5,
+        "hit_at_k": 1.0,
+        "latency_ms": 6310.26
+      },
+      {
+        "query_id": "dev_30",
+        "query": "Wipro interim condensed consolidated statement of income FY25",
+        "company": "Wipro",
+        "category": "filtered_lookup",
+        "relevant_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 9
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 1
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 2
+          },
+          {
+            "doc_id": "wipro_fy25_press_release",
+            "page_num": 8
+          },
+          {
+            "doc_id": "wipro_fy25_datasheet",
+            "page_num": 1
+          }
+        ],
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "latency_ms": 6523.06
+      }
+    ]
+  }
+}
