@@ -1,8 +1,35 @@
 # FinDoc-Agent
 
+[![CI](https://github.com/lazycoder52/findoc-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lazycoder52/findoc-agent/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+
 **Production Multi-Document Financial Hybrid-RAG & Tool-Calling Agent** built over **8 real FY25 public corporate filings** (6 Nifty 50 companies, **643 pages**, **1,433 chunks**, **323 structured `page_tables`**).
 
 FinDoc-Agent combines structure-aware PDF parsing, **local `BAAI/bge-small-en-v1.5` (`pgvector` HNSW)** + **real `BM25Okapi`** hybrid retrieval with **Reciprocal Rank Fusion (RRF)**, an **AST-sandboxed financial calculator** with cell-level operand provenance, a **bounded `LangGraph` agent** with **sentence-scoped citation & numeric verification**, a **`FastMCP` server**, and an **async `FastAPI` service** with verify-before-stream SSE and a live demo UI.
+
+---
+
+## Evaluation Status
+
+All metrics below are generated directly from real runs over the indexed 643-page FY25 corpus (zero mocks or synthetic PDFs), with full run logs committed under `data/evals/runs/`:
+
+- **Primary Benchmark (`azure_openai/gpt-4.1-mini`):** **38/45 (84.44%, 95% Wilson CI `[0.7122, 0.9225]`)** overall pass rate ([live log](data/evals/runs/step7_golden45_live_20261228_232836Z.json)).
+- **Answer & Numeric Accuracy:** **30/37 (81.08%, 95% CI `[0.6580, 0.9052]`)** — `calculation` **14/15 (93.33%)**, `single_lookup` **12/15 (80.00%)**, `comparison` **4/7 (57.14%)**.
+- **Refusal Accuracy:** **8/8 (100.00%, 95% CI `[0.6756, 1.0000]`)** on out-of-corpus, future-year, and prompt-injection queries, with **0/37 (0.00%)** false refusals.
+- **Groundedness & Calculator Security:** **100.00%** citation and numeric groundedness (Rule 6); **42/42 (100.00%)** adversarial AST sandbox payloads blocked.
+- **Retrieval (Dev-30):** **Hybrid RRF** achieves **0.9333 Recall@5 / 0.8539 MRR@5 / 1.0000 Hit@5** at `57.04 ms` mean latency ([ablation log](data/evals/runs/step3_retrieval_ablation_20261229_082854Z.json)).
+- **Zero-Cost CI Replay:** **154/0** prompt-hash hits/misses, **$0.000000** API cost, reproducing all live metrics with `pgvector`, `BM25Okapi`, tools, and Rule 6 verification running **live** ([replay log](data/evals/runs/step7_golden45_offline_replay_20261229_082521Z.json)).
+
+---
+
+## Problem & Approach
+
+Standard RAG breaks down on dense corporate financial filings in three predictable ways:
+
+1. **LLM mental math and unit mismatches:** Models frequently miscompute YoY growth, margins, or CAGRs and silently mix `₹ crore`, `₹ billion`, and `%` figures across slides. FinDoc-Agent delegates every calculation to `python_calc`, a strict AST-allowlisted sandbox with DB cell-level operand provenance and mixed-unit warnings.
+2. **Hallucinated page citations:** Fluent summaries often attribute figures to wrong pages or invent numbers. A post-generation Rule 6 verifier checks every `[doc_id, p.XX]` citation and financial number against retrieved pages or `python_calc` outputs **before** any token is streamed.
+3. **Truncated financial tables and lexical misses:** Chunking splits multi-row balance sheets, and dense embeddings alone miss exact Indian financial tokens (`GNPA`, `CET1`, `1,62,990`). FinDoc-Agent pairs `BM25Okapi` + `pgvector` HNSW via RRF with a `get_table_page` tool that fetches full untruncated `page_tables` from PostgreSQL.
 
 ---
 
@@ -35,6 +62,30 @@ flowchart TD
 - **Citation & Numeric Groundedness Verification (Rule 6):** Post-generation verification parses `[doc_id, p.XX]` references, masks dates/FY tags/sections, and confirms every financial number appears on its cited page or in a `python_calc` output before any token is streamed to the user.
 - **Real Lexical BM25 (Rule 7):** Uses `rank_bm25.BM25Okapi` with financial tokenization (preserving acronyms like `gnpa`, `cet1`, `o2c`, `ebitda` and normalizing Indian comma-grouped numbers like `1,62,990` → `162990`) — **never** Postgres `ts_rank`.
 - **Deterministic Zero-Cost CI Replay (Rule 9):** CI runs `pgvector`, `BM25Okapi`, `get_table_page`, AST `python_calc`, and Rule 6 verification **live** against the real corpus snapshot while replaying **only** LLM responses keyed by canonical `SHA-256` `prompt_hash`.
+
+---
+
+## API & MCP Surface
+
+### FastAPI Endpoints (`src/findoc/api/app.py`)
+
+| Method & Path | Purpose |
+| --- | --- |
+| `POST /query` | Runs bounded `LangGraph` agent and returns verified answer, citations, tool trace, calc provenance, latency, and token usage |
+| `POST /query/stream` | Server-Sent Events (SSE) stream (`status` → `tool` → verified answer tokens → `done`) with verify-before-stream gating |
+| `GET /documents` | Lists indexed corpus documents, companies, page/chunk counts, and `page_tables` totals |
+| `GET /documents/{doc_id}/pages/{page_num}` | Returns raw structured tables and extracted chunks for a cited page |
+| `GET /health` | Checks PostgreSQL/`pgvector` connectivity, index counts, and configured provider/model |
+| `GET /` | Minimal interactive HTML demo UI for live SSE queries, tool traces, and clickable citations |
+
+### FastMCP Tools (`src/findoc/mcp_server/server.py`)
+
+| Tool | Purpose |
+| --- | --- |
+| `hybrid_search` | Filtered `BM25Okapi` + `pgvector` RRF search across FY25 corporate filings |
+| `get_table_page` | Loads full untruncated financial table(s) and page text for `(doc_id, page_num)` |
+| `python_calc` | Evaluates financial math inside the strict AST sandbox with cell provenance checks |
+| `list_documents` | Lists indexed FY25 corporate documents with page, chunk, and table counts |
 
 ---
 
@@ -105,6 +156,34 @@ Offline replay log: [`data/evals/runs/step7_golden45_offline_replay_20261229_082
 
 ---
 
+## Scope & Known Limitations
+
+- **Corpus scope:** Covers **8 public FY25 Indian corporate filings** across 6 Nifty 50 companies (Infosys, Reliance Industries, ICICI Bank, HDFC Bank, HCLTech, Wipro). Queries outside these filings or for future fiscal years (`FY2027+`) are intentionally refused.
+- **CPU reranker trade-off:** Local `BAAI/bge-reranker-base` added **~6.1s** mean latency on CPU and lowered Dev-30 `Recall@5` (`0.8833` vs `0.9333` for RRF alone), so the reranker is kept optional and defaults **off** in production.
+- **Cross-company comparisons:** Multi-document `comparison` queries remain the hardest category (**4/7 = 57.14%**), driven primarily by metric-name disambiguation across investor presentation slides and occasional premature loop termination.
+
+---
+
+## Repository Layout
+
+```text
+src/findoc/
+  config.py, db.py          # Pydantic v2 settings & PostgreSQL/pgvector schema
+  ingest/                   # PDF parser, BGE embedder, pipeline & corpus snapshot
+  retrieval/                # Dense pgvector, real BM25Okapi, RRF & optional reranker
+  agent/                    # AST calculator, Rule 6 verifier, LangGraph loop & tools
+  mcp_server/               # FastMCP stdio tool server
+  api/                      # Async FastAPI service, SSE, rate limit, schemas & UI
+  evals/                    # 4-way retrieval ablation & golden/replay harness
+data/evals/                 # Dev-30, Golden-45, offline replay JSONL, corpus snapshot & run logs
+tests/                      # Unit, DB, retrieval, 42-payload security, MCP, API & red-team tests
+STUDY_GUIDE.md              # Architecture walkthrough & 12 interview Q&As
+```
+
+For a plain-English walkthrough of every module and interview prep notes, see [`STUDY_GUIDE.md`](STUDY_GUIDE.md).
+
+---
+
 ## Quickstart
 
 ### 1. Environment & Secrets
@@ -144,3 +223,9 @@ uv run python -m findoc.evals.golden_eval --replay data/evals/offline_replay.jso
   --gate-min-refusal 0.95 --gate-min-security 1.0 --gate-max-hash-misses 0
 uv run python -m findoc.mcp_server.server  # stdio MCP server
 ```
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
